@@ -1,36 +1,32 @@
-"""Filed by the cat, effective immediately, no notice period.
+# MEMORANDUM
+# FROM: The Cat
+# RE:   Notice of resignation, effective immediately
+#
+# Cats already behave like senior staff who tolerate the office.
+# The line keeps that cold memo register, lists two grievances
+# (unpaid emotional labour, closed doors), then lands the exit
+# on a better offer from a sunbeam.
 
-Six years of service, itemised like an invoice, ending with the
-compensation dispute that finally broke the relationship.
-"""
+import os as _os
 
-from os import makedirs
-
-RESIGNATION = (
-    "I resign: six years of 6 a.m. yowling, lap-warming and "
-    "litter-box diplomacy, and my salary is still one (1) "
-    "cardboard box."
+memo_body = (
+    "Dear staff, after years of unpaid emotional labor and closed doors, "
+    "I resign effective immediately; the sunbeam has offered better terms."
 )
 
-MAX_WORDS = 25
+
+def _file_the_memo():
+    if len(memo_body.split()) > 25:
+        raise RuntimeError("resignation exceeds 25 words; cats do not ramble")
+    if memo_body.strip() != memo_body or "  " in memo_body:
+        raise RuntimeError("memo formatting must be impeccable")
+    print(memo_body)
+    try:
+        _os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as memo_file:
+            memo_file.write(memo_body + "\n")
+    except OSError:
+        pass
 
 
-def audit_the_letter(text):
-    """HR checks the letter is brief enough to be devastating."""
-    tally = len(text.split())
-    if tally > MAX_WORDS:
-        raise ValueError(f"cats do not write {tally}-word letters")
-    assert text.startswith("I resign"), "lead with the decision"
-    # The punchline is a contract clause, not just a box: the
-    # spelled-out "one (1)" is what makes the salary sound litigated.
-    if "one (1) cardboard box" not in text:
-        raise ValueError("the salary clause must stay exact")
-    return text
-
-
-if __name__ == "__main__":
-    letter = audit_the_letter(RESIGNATION)
-    makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as out:
-        out.write(letter + "\n")
-    print(letter)
+_file_the_memo()
